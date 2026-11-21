@@ -20,8 +20,7 @@ function createDefaultQuests() {
             xp: 20,
             difficulty: "Medium",
             completed: false,
-            custom: false
-        },
+            },
 
         {
             id: "coding1",
@@ -31,8 +30,7 @@ function createDefaultQuests() {
             xp: 30,
             difficulty: "Hard",
             completed: false,
-            custom: false
-        },
+            },
 
         {
             id: "study2",
@@ -42,8 +40,7 @@ function createDefaultQuests() {
             xp: 25,
             difficulty: "Medium",
             completed: false,
-            custom: false
-        },
+            },
 
         {
             id: "growth1",
@@ -53,8 +50,7 @@ function createDefaultQuests() {
             xp: 10,
             difficulty: "Easy",
             completed: false,
-            custom: false
-        },
+            },
 
         {
             id: "wellness1",
@@ -64,8 +60,7 @@ function createDefaultQuests() {
             xp: 10,
             difficulty: "Easy",
             completed: false,
-            custom: false
-        }
+            }
     ];
 }
 
@@ -86,8 +81,6 @@ function createFreshData() {
         streak: 0,
         doneToday: false,
 
-        nextCustomId: 1,
-
         categoryXP: {
             Study: 0,
             Coding: 0,
@@ -103,6 +96,8 @@ function createFreshData() {
         },
 
         unlockedBadges: [],
+
+        todos: [],
 
         quests: createDefaultQuests()
     };
@@ -135,7 +130,6 @@ const achievements = [
         name: "First Steps",
         icon: "⚡",
         description: "Complete your first quest.",
-        bonus: 10,
         condition: () => data.completed >= 1
     },
 
@@ -144,17 +138,7 @@ const achievements = [
         name: "Quest Collector",
         icon: "🏆",
         description: "Complete 10 quests in total.",
-        bonus: 25,
         condition: () => data.completed >= 10
-    },
-
-    {
-        id: "coder",
-        name: "Code Explorer",
-        icon: "💻",
-        description: "Complete 5 Coding quests.",
-        bonus: 25,
-        condition: () => data.categoryCompleted.Coding >= 5
     },
 
     {
@@ -162,7 +146,6 @@ const achievements = [
         name: "Steady Progress",
         icon: "🔥",
         description: "Complete quests on 3 consecutive days.",
-        bonus: 30,
         condition: () => data.streak >= 3
     },
 
@@ -171,7 +154,6 @@ const achievements = [
         name: "Level Champion",
         icon: "👑",
         description: "Reach Level 5.",
-        bonus: 50,
         condition: () => getLevel() >= 5
     }
 ];
@@ -286,30 +268,15 @@ function checkAchievements() {
 
     const newlyUnlocked = [];
 
-    let checking = true;
+    for (const badge of achievements) {
 
+        const alreadyUnlocked = data.unlockedBadges.includes(badge.id);
 
-    // Repeat because bonus XP can unlock other badges
-    while (checking) {
+        if (!alreadyUnlocked && badge.condition()) {
 
-        checking = false;
+            data.unlockedBadges.push(badge.id);
 
-        for (const badge of achievements) {
-
-            const alreadyUnlocked =
-                data.unlockedBadges.includes(badge.id);
-
-            if (!alreadyUnlocked && badge.condition()) {
-
-                data.unlockedBadges.push(badge.id);
-
-                // Badge bonus XP
-                data.totalXP += badge.bonus;
-
-                newlyUnlocked.push(badge);
-
-                checking = true;
-            }
+            newlyUnlocked.push(badge);
         }
     }
 
@@ -418,168 +385,123 @@ function createQuestCard(quest) {
 // RENDER QUESTS
 // =============================================
 
-let activeFilter = "All";
-
 function renderQuests() {
 
-    // Dashboard only shows today's default quests (max 4)
-    let dashboardHTML = "";
-    let shown = 0;
+    let html = "";
 
     for (const quest of data.quests) {
-
-        if (!quest.custom && shown < 4) {
-            dashboardHTML += createQuestCard(quest);
-            shown++;
-        }
+        html += createQuestCard(quest);
     }
 
-    document.getElementById("questContainer").innerHTML = dashboardHTML;
-
-
-    // Filtered quest board
-    let boardHTML = "";
-
-    for (const quest of data.quests) {
-
-        if (activeFilter === "All" || quest.category === activeFilter) {
-            boardHTML += createQuestCard(quest);
-        }
-    }
-
-    if (boardHTML === "") {
-
-        boardHTML = `
-            <div class="empty-state">
-                No quests found in this category.
-            </div>
-        `;
-    }
-
-    document.getElementById("allQuests").innerHTML = boardHTML;
+    document.getElementById("questContainer").innerHTML = html;
 }
 
 
 // =============================================
-// RENDER SKILL TREE
+// DAILY TO-DO LIST (one list for each day)
 // =============================================
 
-function renderSkills() {
+function addTodo() {
 
-    const paths = [
-        {
-            category: "Study",
-            title: "Study Path",
-            icon: "📚",
-            description: "Build your learning abilities.",
-            milestones: [
-                { name: "Study Starter", xp: 0 },
-                { name: "Focus Builder", xp: 50 },
-                { name: "Knowledge Master", xp: 150 }
-            ]
-        },
+    const input = document.getElementById("todoInput");
 
-        {
-            category: "Coding",
-            title: "Coding Path",
-            icon: "💻",
-            description: "Strengthen your coding skills.",
-            milestones: [
-                { name: "Code Rookie", xp: 0 },
-                { name: "Logic Explorer", xp: 75 },
-                { name: "Bug Slayer", xp: 200 }
-            ]
-        },
+    const text = input.value.trim();
 
-        {
-            category: "Growth",
-            title: "Growth Path",
-            icon: "🌱",
-            description: "Grow through daily habits.",
-            milestones: [
-                { name: "New Adventurer", xp: 0 },
-                { name: "Routine Builder", xp: 50 },
-                { name: "Consistency Pro", xp: 150 }
-            ]
-        }
-    ];
 
+    // Form validation
+    if (text === "") {
+        showToast("Please type a task first.");
+        return;
+    }
+
+
+    data.todos.push({
+        text: text,
+        done: false,
+        day: data.day
+    });
+
+
+    input.value = "";
+
+    renderTodos();
+}
+
+function toggleTodo(index) {
+
+    data.todos[index].done = !data.todos[index].done;
+
+    renderTodos();
+}
+
+function deleteTodo(index) {
+
+    data.todos.splice(index, 1);
+
+    renderTodos();
+}
+
+function renderTodos() {
 
     let html = "";
 
-    for (const path of paths) {
 
-        const categoryXP = data.categoryXP[path.category];
+    // Newest day first, down to Day 1
+    for (let day = data.day; day >= 1; day--) {
 
-        let nodesHTML = "";
+        let itemsHTML = "";
 
-        for (let i = 0; i < path.milestones.length; i++) {
+        for (let i = 0; i < data.todos.length; i++) {
 
-            const milestone = path.milestones[i];
+            const todo = data.todos[i];
 
-            const unlocked = categoryXP >= milestone.xp;
-
-            const available = !unlocked &&
-                i > 0 &&
-                categoryXP >= path.milestones[i - 1].xp;
-
-
-            let statusClass = "locked";
-            let statusIcon = "🔒";
-
-            if (unlocked) {
-                statusClass = "unlocked";
-                statusIcon = "✓";
-            } else if (available) {
-                statusClass = "available";
-                statusIcon = "✦";
+            if (todo.day !== day) {
+                continue;
             }
 
+            let itemClass = "todo-item";
+            let checkText = "○";
 
-            nodesHTML += `
-                <div class="skill-node ${statusClass}">
+            if (todo.done) {
+                itemClass += " done";
+                checkText = "✓";
+            }
 
-                    <div class="node-circle">
-                        ${statusIcon}
-                    </div>
-
-                    <div>
-                        <h4>${milestone.name}</h4>
-                        <p>${milestone.xp} category XP required</p>
-                    </div>
-
+            itemsHTML += `
+                <div class="${itemClass}">
+                    <button class="todo-check" onclick="toggleTodo(${i})">${checkText}</button>
+                    <span class="todo-text">${escapeHTML(todo.text)}</span>
+                    <button class="todo-delete" onclick="deleteTodo(${i})">×</button>
                 </div>
             `;
         }
 
 
+        // Today always shows; older days only if they had tasks
+        if (itemsHTML === "" && day === data.day) {
+            itemsHTML = `<p class="todo-empty">No tasks yet for today.</p>`;
+        }
+
+        if (itemsHTML === "") {
+            continue;
+        }
+
+
+        let dayTitle = "Day " + day;
+
+        if (day === data.day) {
+            dayTitle += " (Today)";
+        }
+
         html += `
-            <div class="skill-card ${path.category.toLowerCase()}">
-
-                <div class="skill-header">
-
-                    <div class="skill-icon">
-                        ${path.icon}
-                    </div>
-
-                    <div>
-                        <h3>${path.title}</h3>
-                        <p>${path.description}</p>
-                    </div>
-
-                </div>
-
-                <p class="skill-total">
-                    ${categoryXP} ${path.category} XP earned
-                </p>
-
-                ${nodesHTML}
-
+            <div class="todo-day">
+                <h3>${dayTitle}</h3>
+                ${itemsHTML}
             </div>
         `;
     }
 
-    document.getElementById("skillTree").innerHTML = html;
+    document.getElementById("todoList").innerHTML = html;
 }
 
 
@@ -613,8 +535,6 @@ function renderAchievements() {
                 <h3>${badge.name}</h3>
 
                 <p>${badge.description}</p>
-
-                <p>Bonus: +${badge.bonus} XP</p>
 
                 <span class="badge-status">
                     ${statusText}
@@ -713,7 +633,7 @@ function renderAll() {
 
     renderQuests();
 
-    renderSkills();
+    renderTodos();
 
     renderAchievements();
 }
@@ -744,115 +664,6 @@ function showPage(pageID, title) {
     document.getElementById("nav-" + pageID).classList.add("active");
 
     document.getElementById("pageTitle").textContent = title;
-}
-
-
-// =============================================
-// QUEST FILTERS
-// =============================================
-
-function setFilter(category) {
-
-    activeFilter = category;
-
-    const filterButtons = document.querySelectorAll(".filter-btn");
-
-    for (const button of filterButtons) {
-
-        button.classList.remove("active");
-
-        if (button.textContent.trim() === category) {
-            button.classList.add("active");
-        }
-    }
-
-    renderQuests();
-}
-
-
-// =============================================
-// CREATE CUSTOM QUEST
-// =============================================
-
-const modal = document.getElementById("questModal");
-
-function openModal() {
-    modal.classList.add("show");
-}
-
-function closeModal() {
-    modal.classList.remove("show");
-}
-
-// Click on the dark background closes the window
-modal.onclick = function (event) {
-
-    if (event.target === modal) {
-        closeModal();
-    }
-};
-
-
-function createQuest() {
-
-    const title = document.getElementById("questTitle").value.trim();
-
-    const description =
-        document.getElementById("questDescription").value.trim();
-
-    const category = document.getElementById("questCategory").value;
-
-    const xp = Number(document.getElementById("questDifficulty").value);
-
-
-    // Form validation
-    if (title === "") {
-        showToast("Please enter a quest name.");
-        return;
-    }
-
-
-    const difficultyNames = {
-        10: "Easy",
-        20: "Medium",
-        30: "Hard",
-        50: "Epic"
-    };
-
-
-    const newQuest = {
-
-        id: "custom-" + data.nextCustomId,
-
-        title: title,
-
-        description: description || "Complete your custom quest.",
-
-        category: category,
-
-        xp: xp,
-
-        difficulty: difficultyNames[xp],
-
-        completed: false,
-
-        custom: true
-    };
-
-    data.nextCustomId += 1;
-
-    data.quests.push(newQuest);
-
-
-    renderAll();
-
-
-    document.getElementById("questForm").reset();
-
-    closeModal();
-
-
-    showToast("✨ New quest created!");
 }
 
 

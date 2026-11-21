@@ -29,16 +29,6 @@
                 Dashboard
             </button>
 
-            <button class="nav-btn" id="nav-quests" onclick="showPage('quests', 'Quest Board')">
-                <span class="nav-icon">⚔</span>
-                Quest Board
-            </button>
-
-            <button class="nav-btn" id="nav-skills" onclick="showPage('skills', 'Skill Tree')">
-                <span class="nav-icon">⌘</span>
-                Skill Tree
-            </button>
-
             <button class="nav-btn" id="nav-achievements" onclick="showPage('achievements', 'Achievements')">
                 <span class="nav-icon">🏆</span>
                 Achievements
@@ -120,9 +110,9 @@
                         Keep building your future one quest at a time.
                     </p>
 
-                    <button class="primary-btn" onclick="showPage('quests', 'Quest Board')">
+                    <a class="primary-btn" href="#questSection">
                         Explore Quests <span>→</span>
-                    </button>
+                    </a>
 
                 </div>
 
@@ -234,20 +224,46 @@
 
 
             <!-- DAILY QUESTS -->
-            <div class="section-heading">
+            <div class="section-heading" id="questSection">
 
                 <div>
                     <p class="eyebrow">DAILY MISSIONS</p>
                     <h2>Today's Quests</h2>
                 </div>
-
-                <button class="text-btn" onclick="showPage('quests', 'Quest Board')">
-                    View all →
-                </button>
-
             </div>
 
             <div id="questContainer" class="quest-list"></div>
+
+
+            <!-- DAILY TO-DO LIST -->
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">DAILY PLANNER</p>
+                    <h2>To-Do List</h2>
+                </div>
+
+            </div>
+
+            <div class="todo-card">
+
+                <div class="todo-add">
+
+                    <input
+                        type="text"
+                        id="todoInput"
+                        maxlength="60"
+                        placeholder="Add a task for today...">
+
+                    <button class="primary-btn" onclick="addTodo()">
+                        + Add
+                    </button>
+
+                </div>
+
+                <div id="todoList"></div>
+
+            </div>
 
 
             <!-- RECENT ACHIEVEMENTS -->
@@ -265,74 +281,6 @@
             </div>
 
             <div id="dashboardBadges" class="badge-grid"></div>
-
-        </section>
-
-
-        <!-- QUEST BOARD -->
-        <section id="quests" class="page">
-
-            <div class="section-heading">
-
-                <div>
-                    <p class="eyebrow">MISSION CONTROL</p>
-                    <h2>Quest Board</h2>
-                    <p class="section-subtitle">
-                        Complete missions to earn experience and progress.
-                    </p>
-                </div>
-
-                <button class="primary-btn" onclick="openModal()">
-                    + Create Quest
-                </button>
-
-            </div>
-
-            <div class="filter-row">
-
-                <button class="filter-btn active" onclick="setFilter('All')">
-                    All
-                </button>
-
-                <button class="filter-btn" onclick="setFilter('Study')">
-                    Study
-                </button>
-
-                <button class="filter-btn" onclick="setFilter('Coding')">
-                    Coding
-                </button>
-
-                <button class="filter-btn" onclick="setFilter('Growth')">
-                    Growth
-                </button>
-
-                <button class="filter-btn" onclick="setFilter('Wellness')">
-                    Wellness
-                </button>
-
-            </div>
-
-            <div id="allQuests" class="quest-list"></div>
-
-        </section>
-
-
-        <!-- SKILL TREE -->
-        <section id="skills" class="page">
-
-            <div class="section-heading">
-
-                <div>
-                    <p class="eyebrow">YOUR DEVELOPMENT</p>
-                    <h2>Skill Tree</h2>
-                    <p class="section-subtitle">
-                        Earn XP in each category to unlock milestones.
-                    </p>
-                </div>
-
-            </div>
-
-            <div id="skillTree" class="skill-grid"></div>
 
         </section>
 
@@ -421,11 +369,11 @@
                         </button>
 
                         <button class="primary-btn" onclick="startNextDay()">
-                            Start Next Day (Demo)
+                            Start Next Day
                         </button>
 
                         <button class="danger-btn" onclick="resetProgress()">
-                            Reset Demo Progress
+                            Reset Progress
                         </button>
 
                     </div>
@@ -438,64 +386,6 @@
 
 
     </main>
-
-</div>
-
-
-<!-- QUEST MODAL -->
-<div id="questModal" class="modal">
-
-    <div class="modal-content">
-
-        <button class="modal-close" onclick="closeModal()">×</button>
-
-        <p class="eyebrow">CREATE A NEW MISSION</p>
-
-        <h2>Create Quest</h2>
-
-        <form id="questForm">
-
-            <label for="questTitle">Quest Name</label>
-
-            <input
-                type="text"
-                id="questTitle"
-                maxlength="50"
-                placeholder="e.g. Complete Python practice">
-
-            <label for="questDescription">Description</label>
-
-            <input
-                type="text"
-                id="questDescription"
-                maxlength="100"
-                placeholder="What do you need to do?">
-
-            <label for="questCategory">Category</label>
-
-            <select id="questCategory">
-                <option value="Study">Study</option>
-                <option value="Coding">Coding</option>
-                <option value="Growth">Growth</option>
-                <option value="Wellness">Wellness</option>
-            </select>
-
-            <label for="questDifficulty">Difficulty</label>
-
-            <select id="questDifficulty">
-                <option value="10">Easy — 10 XP</option>
-                <option value="20">Medium — 20 XP</option>
-                <option value="30">Hard — 30 XP</option>
-                <option value="50">Epic — 50 XP</option>
-            </select>
-
-            <button type="button" class="primary-btn full-btn" onclick="createQuest()">
-                Create Quest
-            </button>
-
-        </form>
-
-    </div>
 
 </div>
 

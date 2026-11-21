@@ -366,6 +366,8 @@ button {
 }
 
 .primary-btn {
+    display: inline-block;
+    text-decoration: none;
     background: linear-gradient(110deg, #8951ed, #a66cff);
     color: white;
 
@@ -837,171 +839,6 @@ button {
 }
 
 /* =========================================
-   QUEST FILTERS
-========================================= */
-
-.filter-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-bottom: 20px;
-}
-
-.filter-btn {
-    background: #111323;
-    border: 1px solid rgba(154, 119, 255, 0.18);
-
-    color: #9295b3;
-
-    padding: 10px 14px;
-    border-radius: 8px;
-
-    font-size: 11px;
-}
-
-.filter-btn:hover {
-    border-color: #a16bff;
-    color: white;
-}
-
-.filter-btn.active {
-    background: rgba(161, 107, 255, 0.16);
-    border-color: #a16bff;
-    color: #bd91ff;
-}
-
-/* =========================================
-   SKILL TREE (Flexbox, 3 per row)
-========================================= */
-
-.skill-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 17px;
-}
-
-.skill-card {
-    flex: 0 0 calc((100% - 34px) / 3);
-
-    background: #111323;
-    border: 1px solid rgba(154, 119, 255, 0.18);
-    border-radius: 15px;
-
-    padding: 22px;
-
-    overflow: hidden;
-    position: relative;
-}
-
-.skill-card:hover {
-    border-color: rgba(161, 107, 255, 0.45);
-}
-
-.skill-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.skill-icon {
-    width: 42px;
-    height: 42px;
-
-    border-radius: 12px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 20px;
-}
-
-.skill-card.study .skill-icon {
-    background: rgba(161, 107, 255, 0.12);
-    color: #bd91ff;
-}
-
-.skill-card.coding .skill-icon {
-    background: rgba(54, 229, 255, 0.12);
-    color: #36e5ff;
-}
-
-.skill-card.growth .skill-icon {
-    background: rgba(255, 102, 207, 0.12);
-    color: #ff66cf;
-}
-
-.skill-header h3 {
-    font-size: 14px;
-    margin-bottom: 5px;
-}
-
-.skill-header p {
-    color: #9295b3;
-    font-size: 10px;
-}
-
-.skill-total {
-    font-size: 11px;
-    color: #36e5ff;
-    margin-bottom: 14px;
-}
-
-.skill-node {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    padding: 12px 0;
-
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.node-circle {
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid #383a55;
-
-    color: #666984;
-    font-size: 12px;
-}
-
-.skill-node.unlocked .node-circle {
-    color: #5af0b0;
-    border-color: #5af0b0;
-    background: rgba(90, 240, 176, 0.08);
-    box-shadow: 0 0 12px rgba(90, 240, 176, 0.1);
-}
-
-.skill-node.available .node-circle {
-    color: #36e5ff;
-    border-color: #36e5ff;
-}
-
-.skill-node h4 {
-    font-size: 11px;
-    margin-bottom: 4px;
-}
-
-.skill-node p {
-    color: #9295b3;
-    font-size: 9px;
-}
-
-.skill-node.locked {
-    opacity: 0.45;
-}
-
-/* =========================================
    ACHIEVEMENTS (Flexbox, 4 per row / 3 on its own page)
 ========================================= */
 
@@ -1205,15 +1042,12 @@ button {
     gap: 12px;
 }
 
-.profile-form label,
-.modal-content label {
+.profile-form label {
     color: #9295b3;
     font-size: 11px;
 }
 
-.profile-form input,
-.modal-content input,
-.modal-content select {
+.profile-form input {
     width: 100%;
 
     background: #0b0d1b;
@@ -1239,75 +1073,6 @@ button {
 
 .danger-btn:hover {
     background: rgba(255, 89, 116, 0.16);
-}
-
-.full-btn {
-    width: 100%;
-}
-
-/* =========================================
-   MODAL
-========================================= */
-
-.modal {
-    display: none;
-
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-
-    z-index: 100;
-
-    background: rgba(5, 6, 15, 0.88);
-
-    align-items: center;
-    justify-content: center;
-
-    padding: 20px;
-}
-
-.modal.show {
-    display: flex;
-}
-
-.modal-content {
-    position: relative;
-
-    width: 100%;
-    max-width: 420px;
-
-    background: #15172a;
-    border: 1px solid rgba(161, 107, 255, 0.3);
-    border-radius: 18px;
-
-    padding: 25px;
-
-    box-shadow: 0 0 40px rgba(161, 107, 255, 0.12);
-}
-
-.modal-content h2 {
-    margin-bottom: 20px;
-}
-
-.modal-content form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.modal-close {
-    position: absolute;
-    top: 15px;
-    right: 15px;
-
-    background: transparent;
-    color: #9295b3;
-
-    border: none;
-
-    font-size: 24px;
 }
 
 /* =========================================
@@ -1344,21 +1109,113 @@ button {
 }
 
 /* =========================================
-   EMPTY STATE
+   DAILY TO-DO LIST
 ========================================= */
 
-.empty-state {
+.todo-card {
+    margin-top: 0;
+
     background: #111323;
-    border: 1px dashed rgba(154, 119, 255, 0.18);
-    border-radius: 13px;
+    border: 1px solid rgba(154, 119, 255, 0.18);
+    border-radius: 15px;
 
-    padding: 30px;
+    padding: 20px;
+}
 
-    text-align: center;
+.todo-add {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
 
+.todo-add input {
+    flex: 1;
+    min-width: 0;
+
+    background: #0b0d1b;
+    color: white;
+
+    border: 1px solid rgba(154, 119, 255, 0.18);
+    border-radius: 9px;
+
+    padding: 12px;
+}
+
+.todo-day {
+    margin-top: 16px;
+}
+
+.todo-day h3 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #36e5ff;
+    margin-bottom: 10px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px 12px;
+    margin-bottom: 8px;
+
+    background: #191b31;
+    border: 1px solid rgba(154, 119, 255, 0.18);
+    border-radius: 10px;
+}
+
+.todo-item:hover {
+    border-color: rgba(161, 107, 255, 0.45);
+}
+
+.todo-check {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    border: 1px solid #383a55;
+
+    background: transparent;
+    color: #9295b3;
+    font-size: 13px;
+}
+
+.todo-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    word-wrap: break-word;
+}
+
+.todo-delete {
+    background: transparent;
+    border: none;
+    color: #9295b3;
+    font-size: 18px;
+}
+
+.todo-delete:hover {
+    color: #ff8195;
+}
+
+.todo-item.done .todo-text {
+    color: #9295b3;
+    text-decoration: line-through;
+}
+
+.todo-item.done .todo-check {
+    color: #5af0b0;
+    border-color: #5af0b0;
+    background: rgba(90, 240, 176, 0.08);
+}
+
+.todo-empty {
     color: #9295b3;
     font-size: 12px;
 }
+
 
 /* =========================================
    RESPONSIVE DESIGN
@@ -1373,10 +1230,6 @@ button {
     .badge-card,
     .large-grid .badge-card {
         flex: 0 0 calc((100% - 26px) / 3);
-    }
-
-    .skill-card {
-        flex: 0 0 100%;
     }
 
 }
