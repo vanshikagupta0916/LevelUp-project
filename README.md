@@ -17,6 +17,7 @@ This project was created as a **Web Development group project at Bennett Univers
 - **Daily To-Do List**: add, tick off and delete your own tasks. Tasks are grouped by day, with the newest day first.
 - **Achievements**: four badges that unlock automatically as you progress.
 - **Profile**: change your player name and view your stats. Includes *Start Next Day* and *Reset Progress* buttons.
+- **Auto-Save**: your progress (XP, quests, streak, to-dos, badges and player name) is saved in the browser using `localStorage`, so it stays after a page refresh.
 - **Toast Notifications**: pop-up messages for quest completion, level-ups and unlocked badges (click a toast to close it).
 - **Responsive Design**: layout adapts to desktop, tablet and mobile screens.
 
@@ -29,6 +30,7 @@ This project was created as a **Web Development group project at Bennett Univers
 | Structure | HTML5                                                |
 | Styling   | CSS3 (Flexbox, gradients, media queries)             |
 | Logic     | Vanilla JavaScript (arrays, objects, functions, DOM) |
+| Storage   | Browser `localStorage`                               |
 
 ---
 
@@ -88,6 +90,9 @@ Your progress bar shows how much XP you have earned inside the current level (0 
 | 🔥 Steady Progress | Complete quests on 3 consecutive days |
 | 👑 Level Champion  | Reach Level 5                         |
 
+### Saving Progress
+After every change, the game state is saved to the browser's `localStorage` (key: `levelupData`) and loaded again when the page opens. Use **Reset Progress** on the Profile page to clear it and start fresh.
+
 ### Days and Streaks
 The **Start Next Day** button (Profile page) simulates a new day. It resets all quests so they can be completed again and increases the day counter. If you did not complete any quest the previous day, your streak resets to 0.
 
@@ -127,12 +132,11 @@ The **Start Next Day** button (Profile page) simulates a new day. It resets all 
 
 ## Known Limitations
 
-- Progress is stored in memory only, so it resets when the page is refreshed.
+- Progress is saved per browser and device, so it does not sync across different browsers or devices.
 - "Next Day" is a manual demo button, not tied to real calendar dates.
 
 ## Future Improvements
 
-- Save progress using `localStorage`
 - Let users create and delete their own quests
 - Use real dates for daily resets and streaks
 - Add more badges and a weekly progress chart
