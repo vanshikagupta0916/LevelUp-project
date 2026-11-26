@@ -107,6 +107,23 @@ let data = createFreshData();
 
 
 // =============================================
+// SAVE / LOAD PROGRESS (localStorage)
+// =============================================
+
+function saveData() {
+    localStorage.setItem("levelupData", JSON.stringify(data));
+}
+
+function loadData() {
+    const saved = localStorage.getItem("levelupData");
+
+    if (saved !== null) {
+        data = JSON.parse(saved);
+    }
+}
+
+
+// =============================================
 // LEVEL SYSTEM
 // 100 XP = 1 LEVEL
 // =============================================
@@ -636,6 +653,8 @@ function renderAll() {
     renderTodos();
 
     renderAchievements();
+
+    saveData();
 }
 
 
@@ -752,6 +771,8 @@ function resetProgress() {
 // =============================================
 // INITIAL START
 // =============================================
+
+loadData();
 
 renderAll();
 
